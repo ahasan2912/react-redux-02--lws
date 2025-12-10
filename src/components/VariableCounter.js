@@ -40,12 +40,11 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch, ownProps) => {
     return {
-        increment: ownProps.dynamic ? (value) => dispatch(dIncrement(value)) : (value) => dispatch(increment(value)),
-        decrement: ownProps.dynamic ? (value) => dispatch(dDcrement(value)) : (value) => dispatch(decrement(value)),
-        multiplication: ownProps.dynamic ? (value) => dispatch(dMultiplication(value)) : (value) => dispatch(multiplication(value)),
+        increment: ownProps.dynamic ? () => dispatch(dIncrement(10)) : () => dispatch(increment()),
+        decrement: ownProps.dynamic ? () => dispatch(dDcrement(5)) : () => dispatch(decrement()),
+        multiplication: ownProps.dynamic ? () => dispatch(dMultiplication(2)) : () => dispatch(multiplication()),
     };
 }
-
 
 export default connect(mapStateToProps, mapDispatchToProps)(VariableCounter);
 
